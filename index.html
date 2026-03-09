@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+     <!-- bootstrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body class="">
+     
+      <div class="container text-center border">
+        <h1 class="text-center text-primary">FIND WHEATHER DETAILS OF AN CITY</h1>
+  <div class="row">
+    <div class="col">
+      
+    </div>
+    <div class="col my-5 shadow-lg">
+      <label class="my-3" for="">Enter The City:</label>
+      <input id="c1" type="text" placeholder="">
+      <button class="btn btn-success my-3" onclick="btnclick()">Check</button>
+    </div>
+    <div   class="col my-3">
+     
+    </div>
+  </div>
+   <div id="result"  class="col my-3">
+     
+    </div>
+</div>
+        <script>
+            function btnclick(){
+                 let cname=c1.value
+            console.log(cname);
+             fetch(`https://api.weatherapi.com/v1/current.json?key=830954443d7144b7ac2104718262402&q=${cname}=no`)
+             .then(res=>res.json())
+             .then(data=>displaydata(data))
+             .catch(err=>console.log(err));
+              }
+              function displaydata(objdata){
+                console.log(objdata);
+                console.log(objdata.location.name);
+                let result =document.getElementById('result')
+                result.innerHTML=(`<h5>Name Of The city:${objdata.location.name}
+                    <br>
+                    Region:${objdata.location.region}
+                    <br>
+                    Country:${objdata.location.country}
+                    <br>
+                    Temp:${objdata.current.temp_c}
+                    <br>
+                    Condition:${objdata.current.condition.text}<img src="${objdata.current.condition.icon}">
+                    </h5>`)
+                
+              }
+        </script>
+</body>
+</html>
